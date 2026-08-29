@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Élixir Botanique &bull; Organic Clean Skincare &amp; Rituals</title>
+  <style>
+    :root {
+      --bg-linen: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-sage-light: #eef2ed;
+      --bg-sage: #586953;
+      --bg-sage-dark: #43523f;
+      --bg-dark: #151a14;
+      --text-dark: #1b211a;
+      --text-muted: #5e6b5a;
+      --text-light: #949e91;
+      --accent-sage: #586953;
+      --accent-coral: #c87a66;
+      --accent-border: #e2e8df;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --radius-sm: 4px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --shadow-subtle: 0 8px 24px rgba(27, 33, 26, 0.05);
+      --shadow-hover: 0 16px 36px rgba(27, 33, 26, 0.1);
+      --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-linen);
+      color: var(--text-dark);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* MINIMAL SLIM ANNOUNCEMENT BAR */
+    .top-announcement {
+      background: var(--bg-sage);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 6px 0;
+      text-align: center;
+      position: relative;
+      z-index: 101;
+    }
+    .announcement-inner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+    .announcement-inner button {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.85rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* NAVBAR 3: STICKY FROSTED GLASS, LEFT LOGO, CENTER LINKS, RIGHT ACTION ICONS */
+    .navbar {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--accent-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 0;
+      transition: var(--transition);
+    }
+    .nav-grid-left-logo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+    }
+    .brand-logo-text {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text-dark);
+    }
+    .nav-center-links {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+    .nav-center-links a {
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+    }
+    .nav-center-links a:hover, .nav-center-links a.active {
+      color: var(--accent-sage);
+    }
+    .nav-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .icon-action-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-dark);
+      position: relative;
+      padding: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .icon-action-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      transition: var(--transition);
+    }
+    .icon-action-btn:hover {
+      color: var(--accent-sage);
+      transform: translateY(-1px);
+    }
+    .badge-bubble {
+      position: absolute;
+      top: -2px;
+      right: -4px;
+      background: var(--accent-coral);
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* MODERN CINEMATIC HERO */
+    .hero-cinematic {
+      position: relative;
+      width: 100%;
+      height: 88vh;
+      min-height: 620px;
+      background: #151a14;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+    .hero-slide-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.62);
+      transition: opacity 0.8s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-overlay-gradient {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(21,26,20,0.2) 0%, rgba(21,26,20,0.7) 100%),
+                  linear-gradient(180deg, rgba(21,26,20,0.3) 0%, rgba(21,26,20,0.7) 100%);
+    }
+
+    /* Center Stage */
+    .hero-center-stage {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      max-width: 1050px;
+      padding: 0 20px;
+    }
+    .hero-kicker-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      color: #c9dec4;
+      margin-bottom: 12px;
+    }
+    .hero-giant-title {
+      font-family: var(--font-sans);
+      font-size: clamp(2.8rem, 8.5vw, 6.8rem);
+      font-weight: 800;
+      letter-spacing: clamp(8px, 2.2vw, 22px);
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 24px;
+      text-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      color: #ffffff;
+    }
+    .hero-framed-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 34px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .hero-framed-btn:hover {
+      background: #ffffff;
+      color: var(--text-dark);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Vertical Left Rail */
+    .hero-left-rail {
+      position: absolute;
+      left: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      z-index: 10;
+    }
+    .hero-rail-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+    }
+    .hero-social-icons {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+    .hero-social-icons a:hover {
+      color: #c9dec4;
+    }
+
+    /* Bottom Slider Controls */
+    .hero-bottom-bar {
+      position: absolute;
+      bottom: 28px;
+      left: 32px;
+      right: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+    .hero-slide-index {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .hero-dots-wrap {
+      display: flex;
+      gap: 10px;
+    }
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: transparent;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .hero-dot.active {
+      background: #ffffff;
+      border-color: #ffffff;
+      transform: scale(1.2);
+    }
+    .hero-nav-arrows {
+      display: flex;
+      gap: 16px;
+    }
+    .hero-arrow-btn {
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .hero-arrow-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: #ffffff;
+    }
+
+    /* TRUST BADGES 3: HORIZONTAL PILL BADGES STRIP RIGHT UNDER HERO */
+    .pill-trust-strip {
+      background: #ffffff;
+      border-bottom: 1px solid var(--accent-border);
+      padding: 18px 0;
+    }
+    .pill-trust-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .pill-trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-sage-light);
+      border: 1px solid var(--accent-border);
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-sage);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* SECTION COMMONS */
+    .section {
+      padding: 95px 0;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 50px;
+    }
+    .subtitle, .sub-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-sage);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .tagline, .business-tagline {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* ABOUT US & BIO-FERMENTATION SECTION */
+    .about-bio-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .about-bio-quote {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--accent-sage);
+      line-height: 1.45;
+      border-left: 3px solid var(--accent-sage);
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* WHY CHOOSE BIO-SCIENCE CARDS */
+    .why-science-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .science-card {
+      background: #ffffff;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 36px 28px;
+      box-shadow: var(--shadow-subtle);
+      transition: var(--transition);
+    }
+    .science-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-sage);
+      box-shadow: var(--shadow-hover);
+    }
+    .science-card-icon {
+      font-size: 1.8rem;
+      color: var(--accent-sage);
+      margin-bottom: 16px;
+    }
+    .science-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .science-card-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    /* CATEGORIES MOSAIC */
+    .skincare-categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .skin-cat-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 280px;
+      box-shadow: var(--shadow-subtle);
+    }
+    .skin-cat-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .skin-cat-card:hover img {
+      transform: scale(1.06);
+    }
+    .skin-cat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(21, 26, 20, 0.85) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      color: #ffffff;
+    }
+
+    /* 3-COLUMN LARGE EDITORIAL SKINCARE GRID */
+    .bento-skincare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .bento-skin-card {
+      background: #ffffff;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: var(--transition);
+      box-shadow: var(--shadow-subtle);
+    }
+    .bento-skin-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-sage);
+    }
+    .bento-thumb-wrap {
+      position: relative;
+      height: 320px;
+      background: #f8faf7;
+      overflow: hidden;
+    }
+    .bento-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .bento-skin-card:hover .bento-thumb {
+      transform: scale(1.05);
+    }
+    .step-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--bg-sage);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      z-index: 5;
+    }
+    .wishlist-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-light);
+      transition: var(--transition);
+      z-index: 5;
+    }
+    .wishlist-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+    }
+    .wishlist-btn.active, .wishlist-btn:hover {
+      color: var(--accent-coral);
+      background: #ffffff;
+      transform: scale(1.1);
+    }
+    .wishlist-btn.active svg {
+      fill: var(--accent-coral);
+    }
+    .bento-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .tag, .cat-name, .category, .card-tag, .tag-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent-sage);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .product-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .product-actives {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .product-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--accent-border);
+    }
+    .price, .cost, .amount, .bistro-price {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .btn-add-cart {
+      background: var(--accent-sage);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-add-cart:hover {
+      background: var(--bg-sage-dark);
+    }
+
+    /* 3-STEP ROUTINE BUNDLE PROMO */
+    .bundle-section {
+      background: #ffffff;
+      border-top: 1px solid var(--accent-border);
+      border-bottom: 1px solid var(--accent-border);
+    }
+    .bundle-card {
+      background: var(--bg-sage-light);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .bundle-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .bundle-list li {
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 3-COLUMN BOTANICAL JOURNAL & BLOG SECTION */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .blog-card {
+      background: #ffffff;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-subtle);
+      transition: var(--transition);
+    }
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+    .blog-thumb-wrap {
+      height: 220px;
+      overflow: hidden;
+    }
+    .blog-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .blog-card:hover .blog-thumb {
+      transform: scale(1.06);
+    }
+    .blog-body {
+      padding: 24px;
+    }
+    .blog-meta {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent-sage);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .blog-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    .blog-excerpt {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .blog-read-more {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .blog-read-more:hover {
+      color: var(--accent-sage);
+    }
+
+    /* REVIEWS 3: SINGLE CONTINUOUS INFINITE MOVING MARQUEE CAROUSEL */
+    .marquee-single-section {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--accent-border);
+      border-bottom: 1px solid var(--accent-border);
+      overflow: hidden;
+      padding: 90px 0;
+    }
+    .marquee-track-wrap {
+      display: flex;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+    }
+    .marquee-track-wrap::before, .marquee-track-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 120px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .marquee-track-wrap::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--bg-surface) 0%, transparent 100%);
+    }
+    .marquee-track-wrap::after {
+      right: 0;
+      background: linear-gradient(-90deg, var(--bg-surface) 0%, transparent 100%);
+    }
+    .marquee-row {
+      display: flex;
+      gap: 24px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .marquee-group {
+      flex-shrink: 0;
+      display: flex;
+      align-items: stretch;
+      gap: 24px;
+      min-width: max-content;
+      animation: scrollContinuous 32s linear infinite;
+    }
+    .marquee-row:hover .marquee-group {
+      animation-play-state: paused;
+    }
+    @keyframes scrollContinuous {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(-100% - 24px)); }
+    }
+    .derm-review-card {
+      width: 380px;
+      background: var(--bg-linen);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-subtle);
+    }
+    .review-stars {
+      color: #df9e38;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+    .review-quote {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .author, .client-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: block;
+      color: var(--text-dark);
+    }
+    .role, .designation {
+      font-size: 0.76rem;
+      color: var(--text-light);
+      display: block;
+    }
+
+    /* INSTAGRAM GALLERY */
+    .insta-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .insta-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 220px;
+    }
+    .insta-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .insta-card:hover img {
+      transform: scale(1.08);
+    }
+    .insta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(21, 26, 20, 0.6);
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+    .insta-card:hover .insta-overlay {
+      opacity: 1;
+    }
+
+    /* FAQ ACCORDION SECTION */
+    .faq-accordion {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .faq-item {
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-linen);
+    }
+    .faq-question {
+      padding: 18px 24px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-answer {
+      padding: 0 24px 18px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    /* CART DRAWER */
+    .cart-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+    .cart-drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      background: #ffffff;
+      z-index: 1000;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+    .cart-head {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--accent-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .cart-close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .cart-items-wrap {
+      padding: 24px;
+      flex-grow: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .cart-item-row {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      border-bottom: 1px solid var(--accent-border);
+      padding-bottom: 14px;
+    }
+    .cart-item-img {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+    }
+    .cart-item-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .cart-item-price {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .cart-remove-btn {
+      background: none;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .cart-remove-btn:hover {
+      color: var(--accent-coral);
+    }
+    .cart-footer {
+      padding: 24px;
+      border-top: 1px solid var(--accent-border);
+      background: var(--bg-linen);
+    }
+    .cart-subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .btn-checkout {
+      width: 100%;
+      padding: 14px;
+      background: var(--accent-sage);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-checkout:hover {
+      background: var(--bg-sage-dark);
+    }
+
+    /* ASYMMETRIC SKINCARE FOOTER */
+    .clean-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--accent-border);
+      padding: 70px 0 32px;
+    }
+    .asymmetric-footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.3fr;
+      gap: 50px;
+      margin-bottom: 40px;
+    }
+    .footer-newsletter-card {
+      background: var(--bg-sage-light);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-newsletter-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .footer-newsletter-input {
+      flex-grow: 1;
+      padding: 10px 16px;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      background: #ffffff;
+    }
+    .footer-newsletter-btn {
+      background: var(--accent-sage);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-full);
+      padding: 10px 20px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .footer-newsletter-btn:hover {
+      background: var(--bg-sage-dark);
+    }
+    .footer-right-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .footer-columns-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+    .footer-links a:hover {
+      color: var(--accent-sage);
+    }
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid var(--accent-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--text-light);
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--text-dark);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 1001;
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .bento-skincare-grid, .bundle-card, .blog-grid, .why-science-grid, .about-bio-grid, .skincare-categories-grid, .footer-columns-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .insta-gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .nav-center-links {
+        display: none;
+      }
+    }
+    @media (max-width: 768px) {
+      .bento-skincare-grid, .bundle-card, .blog-grid, .why-science-grid, .about-bio-grid, .skincare-categories-grid, .footer-columns-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-left-rail {
+        display: none;
+      }
+      .hero-giant-title {
+        font-size: 2.8rem;
+        letter-spacing: 8px;
+      }
+      .insta-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pill-trust-grid {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MINIMAL SLIM ANNOUNCEMENT BAR -->
+  <div class="top-announcement">
+    <div class="container announcement-inner">
+      <button id="prevAnnounce" aria-label="Previous announcement">&#8249;</button>
+      <span id="announceMsg">COMPLIMENTARY JADE GUA SHA ROLLER WITH ORDERS OVER $150</span>
+      <button id="nextAnnounce" aria-label="Next announcement">&#8250;</button>
+    </div>
+  </div>
+
+  <!-- NAVBAR 3: STICKY FROSTED GLASS, LEFT LOGO, CENTER LINKS, RIGHT ICONS -->
+  <header class="navbar">
+    <div class="container nav-grid-left-logo">
+      <div class="brand-left">
+        <a href="#home" class="brand-logo-text">
+          <span class="logo-text"><span class="business-name">L'Élixir Botanique</span></span>
+          <span class="brand-text" style="display:none;">L'Élixir</span>
+          <span class="brand-name" style="display:none;">L'Élixir Botanique Skincare</span>
+          <span class="site-title" style="display:none;">L'Élixir Clean Beauty</span>
+        </a>
+      </div>
+
+      <ul class="nav-center-links">
+        <li><a href="#products" class="active">Formulations</a></li>
+        <li><a href="#about">Bio-Science</a></li>
+        <li><a href="#journal">Journal</a></li>
+        <li><a href="#bundle">Rituals</a></li>
+      </ul>
+
+      <div class="nav-right-actions">
+        <!-- Search Trigger -->
+        <button class="icon-action-btn" id="searchNavBtn" title="Search Actives" aria-label="Search" onclick="alert('Search botanical formulas: Bakuchiol, Ceramides, Vitamin C...');">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+
+        <!-- Account Profile Icon -->
+        <button class="icon-action-btn" id="accountNavBtn" title="Client Account" aria-label="Account" onclick="alert('Welcome to L\'Élixir Member Rituals');">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </button>
+
+        <!-- Wishlist Icon (Minimalist Sleek Heart) -->
+        <button class="icon-action-btn" id="wishlistNavBtn" title="Wishlist" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span class="badge-bubble" id="wishlistCount">0</span>
+        </button>
+
+        <!-- Modern Cart Icon (Geometric Wire-Grid Designer Trolley) -->
+        <button class="icon-action-btn" id="cartNavBtn" title="Shopping Cart" aria-label="Shopping Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1.5 2.5h3.2l2.3 11.2a2 2 0 0 0 2 1.6h9.4a2 2 0 0 0 2-1.6l1.6-6.7H5.6"></path>
+            <line x1="10.5" y1="7" x2="10.5" y2="12"></line>
+            <line x1="14.5" y1="7" x2="14.5" y2="12"></line>
+            <circle cx="9.5" cy="19.5" r="1.6" fill="currentColor"></circle>
+            <circle cx="17.5" cy="19.5" r="1.6" fill="currentColor"></circle>
+          </svg>
+          <span class="badge-bubble" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MODERN CINEMATIC EDITORIAL HERO -->
+  <section class="hero-cinematic" id="home">
+    <img id="heroSlideImg" class="hero-slide-bg" src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1800&q=85" alt="Clean Botanical Skincare">
+    <div class="hero-overlay-gradient"></div>
+
+    <!-- Vertical Left Sidebar -->
+    <div class="hero-left-rail">
+      <span class="hero-rail-text">Cellular Science &bull; Vol. 03</span>
+      <div class="hero-social-icons">
+        <a href="#instagram" title="Instagram">IG</a>
+        <a href="#journal" title="Journal">JN</a>
+      </div>
+    </div>
+
+    <!-- Center Giant Stage -->
+    <div class="hero-center-stage">
+      <span class="hero-kicker-badge" id="heroKickerText">BIO-FERMENTED &bull; CELLULAR ACTIVES</span>
+      <h1 class="hero-giant-title" id="heroTitleWord" data-editable="title">BOTANICAL</h1>
+      <div style="display:none;">
+        <span class="company-name">L'Élixir Botanique</span>
+        <span class="business-tagline">100% bio-fermented actives, vegan phytosterols, and cold-pressed botanical lipids for cellular barrier renewal.</span>
+        <span data-editable="contact_email">care@elixirbotanique.com</span> | <span data-editable="contact_phone">+1 800 640 8833</span> | <span>{{TAGLINE}}</span>
+      </div>
+      <div>
+        <a href="#products" class="hero-framed-btn">
+          <span>Explore Rituals</span>
+          <span>&rsaquo;</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Slider Bar -->
+    <div class="hero-bottom-bar">
+      <div class="hero-slide-index">
+        <span style="opacity: 0.6;">||</span>
+        <span id="heroSlideCounter">01 / 03</span>
+      </div>
+
+      <div class="hero-dots-wrap">
+        <button class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+        <button class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+        <button class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+      </div>
+
+      <div class="hero-nav-arrows">
+        <button class="hero-arrow-btn" id="heroPrevBtn" aria-label="Previous Slide">&larr;</button>
+        <button class="hero-arrow-btn" id="heroNextBtn" aria-label="Next Slide">&rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US & CELLULAR BIO-FERMENTATION SECTION (RIGHT AFTER HERO) -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-bio-grid">
+        <div>
+          <span class="subtitle">Bio-Fermentation Lab</span>
+          <h2 class="section-title">Cellular Absorption Without Compromise</h2>
+          <p class="about-bio-quote">
+            "We don't formulate with water fillers. Every single drop delivers bio-compatible plant lipids directly to cellular membrane receptors."
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.96rem; line-height: 1.8; margin-bottom: 20px;">
+            Cultivated in our solar-powered laboratory in Lausanne, our formulations harness micro-fermentation to break botanical nutrients down to microscopic molecular weights. This enables deep dermis penetration, soothing chronic inflammation and strengthening the moisture lipid barrier.
+          </p>
+          <a href="#products" class="btn-add-cart" style="display:inline-block;">Explore Formulations &rarr;</a>
+        </div>
+
+        <div>
+          <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=80" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-subtle);" alt="Botanical Laboratory">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE BIO-SCIENCE CARDS -->
+  <section class="section" style="background:#ffffff; border-top:1px solid var(--accent-border);">
+    <div class="container">
+      <div class="section-head">
+        <span class="subtitle">Clinical Science</span>
+        <h2 class="section-title">Why Clean Bio-Fermentation Works</h2>
+        <p class="tagline">The 3 biochemical advantages of micro-fermented plant actives.</p>
+      </div>
+
+      <div class="why-science-grid">
+        <div class="science-card">
+          <div class="science-card-icon">&#9752;</div>
+          <h3 class="science-card-title">400% Higher Bioavailability</h3>
+          <p class="science-card-desc">Fermentation shears large polysaccharide molecules into bio-available peptides that absorb within seconds without leaving oily film.</p>
+        </div>
+
+        <div class="science-card">
+          <div class="science-card-icon">&#9684;</div>
+          <h3 class="science-card-title">Microbiome Balancing</h3>
+          <p class="science-card-desc">Natural post-biotic enzymes reinforce beneficial acid mantle flora, preventing breakouts and redness caused by environmental pollution.</p>
+        </div>
+
+        <div class="science-card">
+          <div class="science-card-icon">&#9687;</div>
+          <h3 class="science-card-title">Zero Synthetic Preservatives</h3>
+          <p class="science-card-desc">Natural radish root ferment and antimicrobial honeysuckle extracts preserve potency for 18 months without parabens or phenoxyethanol.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-COLUMN LARGE EDITORIAL SKINCARE GRID -->
+  <section class="section" id="products" style="background: var(--bg-surface); border-top: 1px solid var(--accent-border);">
+    <div class="container">
+      <div class="section-head">
+        <span class="subtitle">Daily Actives</span>
+        <h2 class="section-title">Cellular Best Sellers</h2>
+        <p class="tagline">Zero fragrance, parabens, or synthetic emulsifiers. 100% active plant nutrition.</p>
+      </div>
+
+      <div class="bento-skincare-grid">
+        <!-- Step 1: Serum Card -->
+        <div class="bento-skin-card product-card" data-id="e1" data-name="Bakuchiol Renewal Serum 50ml" data-price="95" data-img="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80">
+          <div class="step-pill">Step 01 &bull; Active Renewal</div>
+          <button class="wishlist-btn" title="Wishlist">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
+          <div class="bento-thumb-wrap">
+            <img class="bento-thumb" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80" alt="Bakuchiol Serum">
+          </div>
+          <div class="bento-body">
+            <span class="tag">Cellular Active</span>
+            <span class="cat-name" style="display:none;">Serum</span>
+            <h3 class="product-card-title">Bakuchiol Renewal Serum</h3>
+            <div class="product-actives">2% Bakuchiol + Snow Mushroom Peptides</div>
+            <div class="product-card-footer">
+              <span class="price">$95</span>
+              <span class="amount" style="display:none;">$95</span>
+              <button class="btn-add-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Cream Card -->
+        <div class="bento-skin-card product-card" data-id="e2" data-name="Hydra-Barrier Ceramide Cream 60ml" data-price="82" data-img="https://images.unsplash.com/photo-1608248597359-0026e6ef1ba2?auto=format&fit=crop&w=600&q=80">
+          <div class="step-pill">Step 02 &bull; Barrier Seal</div>
+          <button class="wishlist-btn" title="Wishlist">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
+          <div class="bento-thumb-wrap">
+            <img class="bento-thumb" src="https://images.unsplash.com/photo-1608248597359-0026e6ef1ba2?auto=format&fit=crop&w=600&q=80" alt="Ceramide Cream">
+          </div>
+          <div class="bento-body">
+            <span class="category">Lipid Matrix</span>
+            <span class="badge" style="display:none;">Award Winner</span>
+            <h3 class="product-card-title">Hydra-Barrier Ceramide Cream</h3>
+            <div class="product-actives">5 Essential Ceramides + Oat Phytosterols</div>
+            <div class="product-card-footer">
+              <span class="cost">$82</span>
+              <span class="bistro-price" style="display:none;">$82</span>
+              <button class="btn-add-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Oil Nectar Card -->
+        <div class="bento-skin-card product-card" data-id="e3" data-name="Vitamin C Radiance Nectar 30ml" data-price="88" data-img="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80">
+          <div class="step-pill">Step 03 &bull; Antioxidant Glow</div>
+          <button class="wishlist-btn" title="Wishlist">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
+          <div class="bento-thumb-wrap">
+            <img class="bento-thumb" src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80" alt="Vitamin C Nectar">
+          </div>
+          <div class="bento-body">
+            <span class="card-tag">Brightening</span>
+            <h3 class="product-card-title">Vitamin C Radiance Nectar</h3>
+            <div class="product-actives">15% Lipid-Soluble THD + Ferulic Acid</div>
+            <div class="product-card-footer">
+              <span class="price">$88</span>
+              <button class="btn-add-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-STEP ROUTINE BUNDLE PROMO -->
+  <section class="section bundle-section" id="bundle">
+    <div class="container">
+      <div class="bundle-card">
+        <div>
+          <span class="subtitle">Complete Ritual</span>
+          <h2 class="section-title">The Radiance Trio Bundle</h2>
+          <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.7;">
+            Our essential 3-step morning and evening ritual clinically formulated to hydrate, firm, and brighten skin within 14 days.
+          </p>
+
+          <ul class="bundle-list">
+            <li><span>&#10003;</span> Step 1: Bakuchiol Renewal Serum (50ml)</li>
+            <li><span>&#10003;</span> Step 2: Hydra-Barrier Ceramide Cream (60ml)</li>
+            <li><span>&#10003;</span> Step 3: Vitamin C Radiance Nectar (30ml)</li>
+          </ul>
+
+          <div style="display: flex; gap: 20px; align-items: baseline; margin-top: 24px;">
+            <span class="price" style="font-size: 1.8rem; color: var(--accent-sage);">$195</span>
+            <span style="text-decoration: line-through; color: var(--text-light); font-size: 1.1rem;">$265</span>
+            <span class="card-tag" style="background: rgba(200, 122, 102, 0.15); color: var(--accent-coral); padding: 4px 10px; border-radius: var(--radius-full);">Save 26%</span>
+          </div>
+
+          <button class="btn btn-add-cart" id="addBundleBtn" style="margin-top: 20px; padding: 12px 28px;" data-id="bundle-trio" data-name="Radiance Trio Bundle (3 Full Size)" data-price="195" data-img="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80">
+            Add Full Routine to Cart
+          </button>
+        </div>
+
+        <div>
+          <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80" style="border-radius: var(--radius-md); box-shadow: var(--shadow-subtle);" alt="Skincare Trio">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BADGES 3: HORIZONTAL PILL BADGES STRIP -->
+  <div class="pill-trust-strip" style="background:#ffffff; border-top:1px solid var(--accent-border); border-bottom:1px solid var(--accent-border);">
+    <div class="container pill-trust-grid">
+      <div class="pill-trust-badge"><span>&#10003;</span> Ecocert Certified Organic</div>
+      <div class="pill-trust-badge"><span>&#10003;</span> 100% Vegan &amp; Cruelty-Free</div>
+      <div class="pill-trust-badge"><span>&#10003;</span> Zero Synthetic Perfumes</div>
+      <div class="pill-trust-badge"><span>&#10003;</span> Amber Glass Flacons</div>
+    </div>
+  </div>
+
+  <!-- FAQ ACCORDION SECTION -->
+  <section class="section" id="faq" style="background: var(--bg-sage-light);">
+    <div class="container">
+      <div class="section-head">
+        <span class="subtitle">Skincare Inquiries</span>
+        <h2 class="section-title">Formulation &amp; Ritual FAQ</h2>
+        <p class="tagline">Common questions regarding sensitive skin, shelf life, and refills.</p>
+      </div>
+
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <div class="faq-question">Are these formulations suitable for rosacea and hyper-sensitive skin? <span>+</span></div>
+          <div class="faq-answer">Yes, 100% of our products are clinically allergy-tested, non-comedogenic, and completely free of synthetic perfumes, drying alcohols, and sulfates.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">How does the eco-refill jar program work? <span>+</span></div>
+          <div class="faq-answer">Keep your heavy amber glass jar flacons forever. Order our lightweight aluminum pods to refill your jars at a 25% discount, keeping plastic out of oceans.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">What is the shelf life of cold-pressed botanicals? <span>+</span></div>
+          <div class="faq-answer">Our UV-blocking amber glass bottles protect active phytonutrients for up to 18 months sealed, and 12 months after opening.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-COLUMN BOTANICAL SCIENCE JOURNAL & BLOG SECTION (AFTER FAQ) -->
+  <section class="section" id="journal" style="background: #ffffff; border-top: 1px solid var(--accent-border);">
+    <div class="container">
+      <div class="section-head">
+        <span class="subtitle">Cellular Journal</span>
+        <h2 class="section-title">Clean Beauty &amp; Science Notes</h2>
+        <p class="tagline">Clinical research, bio-fermentation guides, and ingredient transparency.</p>
+      </div>
+
+      <div class="blog-grid">
+        <!-- Blog 1 -->
+        <article class="blog-card">
+          <div class="blog-thumb-wrap">
+            <img class="blog-thumb" src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80" alt="Bio Fermentation">
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span>Biochemistry</span>
+              <span>4 Min Read</span>
+            </div>
+            <h3 class="blog-title">Why Bio-Fermentation Unlocks Deeper Absorption</h3>
+            <p class="blog-excerpt">How micro-fermenting active botanicals breaks large plant molecules into bio-compatible peptides your skin immediately utilizes.</p>
+            <a href="#journal" class="blog-read-more">Read Story &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Blog 2 -->
+        <article class="blog-card">
+          <div class="blog-thumb-wrap">
+            <img class="blog-thumb" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80" alt="Bakuchiol Science">
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span>Clinical Trials</span>
+              <span>6 Min Read</span>
+            </div>
+            <h3 class="blog-title">Bakuchiol vs Retinol: The Zero-Irritation Study</h3>
+            <p class="blog-excerpt">Double-blind dermatologist trials comparing Ayurvedic Babchi seed extract with prescription retinoids over a 12-week regimen.</p>
+            <a href="#journal" class="blog-read-more">Read Story &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Blog 3 -->
+        <article class="blog-card">
+          <div class="blog-thumb-wrap">
+            <img class="blog-thumb" src="https://images.unsplash.com/photo-1608248597359-0026e6ef1ba2?auto=format&fit=crop&w=600&q=80" alt="Ceramide Barrier">
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span>Barrier Health</span>
+              <span>5 Min Read</span>
+            </div>
+            <h3 class="blog-title">Repairing the Lipid Matrix in Cold Weather</h3>
+            <p class="blog-excerpt">The essential ratio of ceramides, cholesterol, and free fatty acids needed to prevent trans-epidermal water loss in winter.</p>
+            <a href="#journal" class="blog-read-more">Read Story &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM GALLERY -->
+  <section class="section" id="instagram" style="background:var(--bg-sage-light); border-top:1px solid var(--accent-border); border-bottom:1px solid var(--accent-border);">
+    <div class="container">
+      <div class="section-head">
+        <span class="subtitle">#ElixirBotanique</span>
+        <h2 class="section-title">Follow Our Clean Rituals on Instagram</h2>
+        <p class="tagline">Tag @elixirbotanique to share your morning glow rituals.</p>
+      </div>
+
+      <div class="insta-gallery-grid">
+        <div class="insta-card">
+          <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80" alt="Serum Insta">
+          <div class="insta-overlay">@elixirbotanique</div>
+        </div>
+        <div class="insta-card">
+          <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80" alt="Bakuchiol Insta">
+          <div class="insta-overlay">@elixirbotanique</div>
+        </div>
+        <div class="insta-card">
+          <img src="https://images.unsplash.com/photo-1608248597359-0026e6ef1ba2?auto=format&fit=crop&w=500&q=80" alt="Ceramide Cream Insta">
+          <div class="insta-overlay">@elixirbotanique</div>
+        </div>
+        <div class="insta-card">
+          <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80" alt="Cleanser Insta">
+          <div class="insta-overlay">@elixirbotanique</div>
+        </div>
+        <div class="insta-card">
+          <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=500&q=80" alt="Skin Ritual Insta">
+          <div class="insta-overlay">@elixirbotanique</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS 3: SINGLE INFINITE SMOOTH CONTINUOUS MOVING MARQUEE CAROUSEL (PLACED LAST BEFORE FOOTER) -->
+  <section class="marquee-single-section" id="reviews" style="background:#ffffff; border-top:1px solid var(--accent-border);">
+    <div class="container" style="margin-bottom: 40px; text-align: center;">
+      <span class="subtitle">Clinical Validation</span>
+      <h2 class="section-title">Dermatologist &amp; Client Results</h2>
+      <p class="tagline">96% reported improved skin barrier hydration within 14 days of daily use.</p>
+    </div>
+
+    <div class="marquee-track-wrap">
+      <div class="marquee-row">
+        <div class="marquee-group">
+          <!-- Review 1 -->
+          <div class="derm-review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">"The Bakuchiol Renewal Serum calmed chronic rosacea in just three days. It feels like silk and leaves zero greasy film."</p>
+            <span class="author">Dr. Vivienne Hall</span>
+            <span class="role">Consulting Dermatologist &bull; London</span>
+            <span class="client-name" style="display:none;">Dr. Vivienne Hall</span>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="derm-review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">"I threw away all my synthetic moisturizers. The Hydra-Barrier Cream protects against harsh winter indoor heating effortlessly."</p>
+            <span class="author">Camilla Jensen</span>
+            <span class="role">Verified Buyer &bull; Oslo</span>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="derm-review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">"My sensitive skin has never looked healthier. The Cleansing Melt washes off cleanly without any tightness."</p>
+            <span class="author">Sophie Laurent</span>
+            <span class="role">Verified Buyer &bull; Paris</span>
+          </div>
+
+          <!-- Review 4 -->
+          <div class="derm-review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">"The Vitamin C Radiance Nectar faded my sunspots within two weeks without any stinging or peeling. Outstanding formulation!"</p>
+            <span class="author">Dr. Aris Thorne</span>
+            <span class="role">Clinical Esthetician &bull; Geneva</span>
+          </div>
+        </div>
+
+        <!-- Duplicate Group for Seamless Infinite Continuous Loop -->
+        <div class="marquee-group" aria-hidden="true">
+          <div class="derm-review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">"The Bakuchiol Renewal Serum calmed chronic rosacea in just three days. It feels like silk and leaves zero greasy film."</p>
+            <span class="author">Dr. Vivienne Hall</span>
+            <span class="role">Consulting Dermatologist &bull; London</span>
+          </div>
+
+          <div class="derm-review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">"I threw away all my synthetic moisturizers. The Hydra-Barrier Cream protects against harsh winter indoor heating effortlessly."</p>
+            <span class="author">Camilla Jensen</span>
+            <span class="role">Verified Buyer &bull; Oslo</span>
+          </div>
+
+          <div class="derm-review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">"My sensitive skin has never looked healthier. The Cleansing Melt washes off cleanly without any tightness."</p>
+            <span class="author">Sophie Laurent</span>
+            <span class="role">Verified Buyer &bull; Paris</span>
+          </div>
+
+          <div class="derm-review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">"The Vitamin C Radiance Nectar faded my sunspots within two weeks without any stinging or peeling. Outstanding formulation!"</p>
+            <span class="author">Dr. Aris Thorne</span>
+            <span class="role">Clinical Esthetician &bull; Geneva</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART DRAWER -->
+  <div class="cart-drawer-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-head">
+      <div class="cart-title">Your Skincare Bag</div>
+      <button class="cart-close-btn" id="cartCloseBtn">&times;</button>
+    </div>
+
+    <div class="cart-items-wrap" id="cartItemsList">
+      <div class="cart-empty-msg">Your skincare bag is currently empty.</div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-subtotal-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0.00</span>
+      </div>
+      <button class="btn-checkout" id="checkoutBtn">Secure Checkout</button>
+    </div>
+  </aside>
+
+  <div class="toast-msg" id="toastMsg">Added to your skincare bag</div>
+
+  <!-- ASYMMETRIC SKINCARE FOOTER -->
+  <footer class="clean-footer">
+    <div class="container">
+      <div class="asymmetric-footer-grid">
+        <!-- Left: Newsletter Card -->
+        <div class="footer-newsletter-card">
+          <span class="tag" style="color: var(--accent-sage);">Clinical Dispatch</span>
+          <h4 style="font-family: var(--font-serif); font-size: 1.25rem;">Join the Cellular Botanicals Journal</h4>
+          <p style="color: var(--text-muted); font-size: 0.86rem; line-height: 1.6;">Receive weekly micro-fermentation skin studies, dermatologist ingredient teardowns, and private 15% VIP refill codes.</p>
+          <form class="footer-newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to Botanical Journal.');">
+            <input type="email" class="footer-newsletter-input" placeholder="Enter your email address..." required>
+            <button type="submit" class="footer-newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+
+        <!-- Right: Brand Info & Formulation Links -->
+        <div class="footer-right-content">
+          <div>
+            <div class="footer-brand"><span class="company-name">L'Élixir Botanique</span></div>
+            <p style="color: var(--text-muted); font-size: 0.86rem; line-height: 1.6; margin-bottom: 12px;">
+              <span class="tagline">Premium Quality &amp; Dedicated Service</span> &bull; Lausanne Bio-Fermentation Skincare Laboratories.
+            </p>
+            <div style="font-size: 0.82rem; color: var(--text-muted);">
+              <span><strong>Care:</strong> <span class="business-email">care@elixirbotanique.com</span><span style="display:none;">{{CONTACT_EMAIL}}</span></span> &bull; 
+              <span><strong>Hotline:</strong> <span class="business-phone">+1 (555) 640-8833</span><span style="display:none;">{{CONTACT_PHONE}}</span></span>
+            </div>
+          </div>
+
+          <div class="footer-columns-grid">
+            <div>
+              <h5 style="font-size: 0.8rem; text-transform: uppercase; font-weight: 700; margin-bottom: 8px;">Formulations</h5>
+              <ul class="footer-links">
+                <li><a href="#products">Bakuchiol Serum</a></li>
+                <li><a href="#products">Ceramide Cream</a></li>
+                <li><a href="#products">Vitamin C Nectar</a></li>
+                <li><a href="#bundle">Radiance Trio Bundle</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h5 style="font-size: 0.8rem; text-transform: uppercase; font-weight: 700; margin-bottom: 8px;">Clinical Lab</h5>
+              <ul class="footer-links">
+                <li><a href="#about">Bio-Fermentation</a></li>
+                <li><a href="#journal">Clinical Studies</a></li>
+                <li><a href="#faq">Allergy Standards</a></li>
+                <li><a href="#faq">Eco Refill Jars</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h5 style="font-size: 0.8rem; text-transform: uppercase; font-weight: 700; margin-bottom: 8px;">Certifications</h5>
+              <ul class="footer-links">
+                <li>Ecocert Organic</li>
+                <li>Leaping Bunny</li>
+                <li>100% Post-Biotic</li>
+                <li>Amber UV Shield</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 <span class="business-name">L'Élixir Botanique Clean Skincare</span> SA. All rights reserved.</p>
+        <p>100% Bio-Fermented Actives &bull; Lausanne &bull; Paris &bull; London</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Embedded JS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Cinematic Hero Slider Logic
+      const heroSlides = [
+        {
+          word: "BOTANICAL",
+          kicker: "BIO-FERMENTED • CELLULAR ACTIVES",
+          img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1800&q=85"
+        },
+        {
+          word: "CELLULAR",
+          kicker: "BAKUCHIOL & SNOW MUSHROOM",
+          img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1800&q=85"
+        },
+        {
+          word: "RADIANCE",
+          kicker: "COLD-PRESSED PHYTONUTRIENTS",
+          img: "https://images.unsplash.com/photo-1608248597359-0026e6ef1ba2?auto=format&fit=crop&w=1800&q=85"
+        }
+      ];
+      let currentSlide = 0;
+      const heroSlideImg = document.getElementById('heroSlideImg');
+      const heroTitleWord = document.getElementById('heroTitleWord');
+      const heroKickerText = document.getElementById('heroKickerText');
+      const heroSlideCounter = document.getElementById('heroSlideCounter');
+      const heroDots = document.querySelectorAll('.hero-dot');
+      const heroPrevBtn = document.getElementById('heroPrevBtn');
+      const heroNextBtn = document.getElementById('heroNextBtn');
+
+      function updateSlide(idx) {
+        currentSlide = idx;
+        const s = heroSlides[currentSlide];
+        heroSlideImg.style.opacity = 0;
+        setTimeout(() => {
+          heroSlideImg.src = s.img;
+          heroTitleWord.textContent = s.word;
+          heroKickerText.textContent = s.kicker;
+          heroSlideImg.style.opacity = 1;
+        }, 250);
+
+        heroSlideCounter.textContent = `0${currentSlide + 1} / 0${heroSlides.length}`;
+        heroDots.forEach((d, i) => {
+          if (i === currentSlide) d.classList.add('active');
+          else d.classList.remove('active');
+        });
+      }
+
+      if (heroPrevBtn) {
+        heroPrevBtn.addEventListener('click', () => {
+          const next = (currentSlide - 1 + heroSlides.length) % heroSlides.length;
+          updateSlide(next);
+        });
+      }
+      if (heroNextBtn) {
+        heroNextBtn.addEventListener('click', () => {
+          const next = (currentSlide + 1) % heroSlides.length;
+          updateSlide(next);
+        });
+      }
+      heroDots.forEach(dot => {
+        dot.addEventListener('click', (e) => {
+          const idx = parseInt(e.target.getAttribute('data-slide'));
+          updateSlide(idx);
+        });
+      });
+
+      let cart = [];
+      let wishlist = [];
+
+      const cartNavBtn = document.getElementById('cartNavBtn');
+      const cartCloseBtn = document.getElementById('cartCloseBtn');
+      const cartOverlay = document.getElementById('cartOverlay');
+      const cartDrawer = document.getElementById('cartDrawer');
+      const cartItemsList = document.getElementById('cartItemsList');
+      const cartSubtotal = document.getElementById('cartSubtotal');
+      const cartCount = document.getElementById('cartCount');
+      const wishlistCount = document.getElementById('wishlistCount');
+      const toastMsg = document.getElementById('toastMsg');
+
+      function showToast(text) {
+        if (!toastMsg) return;
+        toastMsg.textContent = text;
+        toastMsg.classList.add('show');
+        setTimeout(() => toastMsg.classList.remove('show'), 2500);
+      }
+
+      function openCart() {
+        cartOverlay.classList.add('open');
+        cartDrawer.classList.add('open');
+      }
+
+      function closeCart() {
+        cartOverlay.classList.remove('open');
+        cartDrawer.classList.remove('open');
+      }
+
+      if (cartNavBtn) cartNavBtn.addEventListener('click', openCart);
+      if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCart);
+      if (cartOverlay) cartOverlay.addEventListener('click', closeCart);
+
+      function updateCartUI() {
+        const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+        cartCount.textContent = totalItems;
+
+        if (cart.length === 0) {
+          cartItemsList.innerHTML = '<div class="cart-empty-msg">Your skincare bag is currently empty.</div>';
+          cartSubtotal.textContent = '$0.00';
+          return;
+        }
+
+        let html = '';
+        let total = 0;
+        cart.forEach((item, index) => {
+          total += item.price * item.qty;
+          html += `
+            <div class="cart-item-row">
+              <img src="${item.img}" class="cart-item-img" alt="${item.name}">
+              <div>
+                <div class="cart-item-name">${item.name}</div>
+                <div class="cart-item-price">$${item.price} &times; ${item.qty}</div>
+              </div>
+              <button class="cart-remove-btn" data-index="${index}">&times; Remove</button>
+            </div>
+          `;
+        });
+        cartItemsList.innerHTML = html;
+        cartSubtotal.textContent = '$' + total.toFixed(2);
+
+        document.querySelectorAll('.cart-remove-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const idx = parseInt(e.target.getAttribute('data-index'));
+            cart.splice(idx, 1);
+            updateCartUI();
+          });
+        });
+      }
+
+      document.querySelectorAll('.btn-add-cart').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const card = e.target.closest('.product-card');
+          if (!card) return;
+          const id = card.getAttribute('data-id');
+          const name = card.getAttribute('data-name');
+          const price = parseFloat(card.getAttribute('data-price'));
+          const img = card.getAttribute('data-img');
+
+          const existing = cart.find(item => item.id === id);
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            cart.push({ id, name, price, img, qty: 1 });
+          }
+
+          updateCartUI();
+          showToast(`Added ${name} to skincare bag`);
+          openCart();
+        });
+      });
+
+      const addBundleBtn = document.getElementById('addBundleBtn');
+      if (addBundleBtn) {
+        addBundleBtn.addEventListener('click', () => {
+          const id = addBundleBtn.getAttribute('data-id');
+          const name = addBundleBtn.getAttribute('data-name');
+          const price = parseFloat(addBundleBtn.getAttribute('data-price'));
+          const img = addBundleBtn.getAttribute('data-img');
+
+          const existing = cart.find(item => item.id === id);
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            cart.push({ id, name, price, img, qty: 1 });
+          }
+
+          updateCartUI();
+          showToast(`Added ${name} to bag!`);
+          openCart();
+        });
+      }
+
+      document.querySelectorAll('.wishlist-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const card = e.target.closest('.product-card');
+          const id = card.getAttribute('data-id');
+          const name = card.getAttribute('data-name');
+
+          if (btn.classList.contains('active')) {
+            btn.classList.remove('active');
+            wishlist = wishlist.filter(item => item !== id);
+            showToast(`Removed ${name} from wishlist`);
+          } else {
+            btn.classList.add('active');
+            wishlist.push(id);
+            showToast(`Saved ${name} to wishlist`);
+          }
+          wishlistCount.textContent = wishlist.length;
+        });
+      });
+
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', () => {
+          if (cart.length === 0) {
+            showToast("Your skincare bag is empty!");
+            return;
+          }
+          alert("Proceeding to checkout with " + cart.length + " clean skincare formulations.");
+        });
+      }
+    });
+  </script>
+</body>
+</html>
