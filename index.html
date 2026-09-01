@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>L'Élixir Botanique &bull; Organic Clean Skincare &amp; Rituals</title>
+  <title>Klay Studio &bull; Handcrafted Ceramics &amp; Tableware</title>
   <style>
     :root {
       --bg-linen: #faf8f5;
@@ -285,11 +285,12 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      padding-top: 20px;
     }
     .ceramic-showcase-img {
       width: 100%;
       max-width: 480px;
-      height: 640px;
+      height: 630px;
       object-fit: cover;
       object-position: center 25%;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
@@ -1279,77 +1280,128 @@
 </head>
 <body>
 
-  <!-- MINIMAL SLIM ANNOUNCEMENT BAR -->
-  <div class="top-announcement">
-    <div class="container announcement-inner">
-      <button id="prevAnnounce" aria-label="Previous announcement">&#8249;</button>
-      <span id="announceMsg">COMPLIMENTARY JADE GUA SHA ROLLER WITH ORDERS OVER $150</span>
-      <button id="nextAnnounce" aria-label="Next announcement">&#8250;</button>
-    </div>
-  </div>
-
-  <!-- DESIGN 5: LUMIÈRE NAVBAR -->
+  <!-- DESIGN 2: KLAY STUDIO NAVBAR -->
   <header class="navbar" id="lumiereNavbar">
     <div class="container nav-split-grid">
-      <ul class="nav-left-links">
-        <li><a href="#products" class="active">Skincare</a></li>
-        <li><a href="#products">Makeup</a></li>
-        <li><a href="#products">Haircare</a></li>
-        <li><a href="#bundle">Sets</a></li>
-        <li><a href="#products" style="color:#cb7c7d;">Bestsellers</a></li>
-      </ul>
-
-      <div class="brand-center">
-        <a href="#home" class="brand-center-logo">
-          <span class="logo-text"><span class="business-name">LUMIÈRE</span></span>
-          <span class="brand-text" style="display:none;">L'Élixir Botanique</span>
-          <span class="brand-name" style="display:none;">Lumière Clean Beauty</span>
-          <span class="site-title" style="display:none;">Lumière Skincare</span>
+      <div class="brand-left">
+        <a href="#home" class="klay-brand-logo">
+          <span class="klay-logo-main">K L A Y</span>
+          <span class="klay-logo-sub">S T U D I O</span>
+          <span class="brand-text" style="display:none;">Klay Studio</span>
+          <span class="brand-name" style="display:none;">Klay Artisanal Ceramics</span>
+          <span class="site-title" style="display:none;">Klay Everyday Rituals</span>
         </a>
       </div>
 
+      <ul class="nav-center-links">
+        <li><a href="#products" class="active">SHOP</a></li>
+        <li><a href="#about">COLLECTIONS</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#journal">JOURNAL</a></li>
+        <li><a href="#about">CONTACT</a></li>
+      </ul>
+
       <div class="nav-right-actions">
         <!-- Search Trigger -->
-        <button class="icon-action-btn" id="searchNavBtn" title="Search" aria-label="Search" onclick="alert('Search: Radiance Serum, Nourish Cream, Glow Rituals...');">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <button class="klay-icon-btn" id="searchNavBtn" title="Search" aria-label="Search" onclick="alert('Search Klay Studio Collections...');">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
         </button>
 
         <!-- Account Profile Icon -->
-        <button class="icon-action-btn" id="accountNavBtn" title="Account" aria-label="Account">
+        <button class="klay-icon-btn" id="accountNavBtn" title="Account" aria-label="Account">
           <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
         </button>
 
-        <!-- Cart Link/Button (CART (0)) -->
-        <button class="nav-cart-btn-wrap" id="cartNavBtn" title="Cart" aria-label="Cart">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-          <span>CART (<span id="cartCount">0</span>)</span>
+        <!-- Wishlist Icon with count 2 -->
+        <button class="klay-icon-btn" id="wishlistNavBtn" title="Wishlist" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span class="klay-badge-count" id="wishlistCount">2</span>
+        </button>
+
+        <!-- Cart Bag Icon with count 0 -->
+        <button class="klay-icon-btn" id="cartNavBtn" title="Cart" aria-label="Cart">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="klay-badge-count" id="cartCount">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- DESIGN 5: LUMIÈRE SOFT BLUSH BOTANICAL BEAUTY HERO (FULL-WIDTH BANNER) -->
-  <section class="hero-lumiere-glow" id="home">
-    <img class="lumiere-fullwidth-bg" src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=2200&q=85" alt="Lumière Radiance Serum and Nourish Cream">
-    <div class="lumiere-fullwidth-overlay"></div>
+  <!-- KLAY HERO SECTION -->
+  <section class="hero-klay" id="home">
     <div class="container">
-      <div class="lumiere-hero-inner">
-        <span class="lumiere-kicker">New Glow Ritual</span>
-        <h1 class="lumiere-title" data-editable="title">
-          Skin that <span class="coral-italic">glows,</span><br>confidence that shows.
-        </h1>
-        <p class="lumiere-desc" data-editable="tagline">
-          Clean. Effective. Effortless. Skincare that loves you back.
-        </p>
+      <div class="hero-klay-grid">
+        <!-- Left Column -->
+        <div class="hero-left-column">
+          <span class="hero-kicker-text">HANDMADE. NATURAL. TIMELESS.</span>
+          <h1 class="hero-headline" data-editable="title">
+            Crafted<br>for Everyday
+          </h1>
+          <div class="klay-title-line"></div>
+          <p class="hero-subparagraph" data-editable="tagline">
+            Thoughtfully handcrafted ceramics that bring beauty, function and calm to your everyday rituals.
+          </p>
 
-        <div style="display:none;">
-          <span class="company-name">LUMIÈRE &bull; L'Élixir Botanique</span>
-          <span class="business-tagline">Clean. Effective. Effortless. Skincare that loves you back.</span>
-          <span data-editable="contact_email">care@lumiereskin.com</span> | <span data-editable="contact_phone">+1 800 640 8833</span> | <span>{{TAGLINE}}</span>
+          <div style="display:none;">
+            <span class="company-name">KLAY &bull; Studio Ceramics</span>
+            <span class="business-tagline">Thoughtfully handcrafted ceramics that bring beauty, function and calm to your everyday rituals.</span>
+            <span data-editable="contact_email">hello@klaystudio.com</span> | <span data-editable="contact_phone">+1 800 640 8833</span> | <span>{{TAGLINE}}</span>
+          </div>
+
+          <div>
+            <a href="#products" class="btn-klay-shop">
+              <span>SHOP COLLECTION</span>
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="none">
+                <path d="M1 6H16.5M16.5 6L11.5 1M16.5 6L11.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-pagination-indicator">
+            <span>01</span>
+            <span class="hero-pagination-line"></span>
+            <span>03</span>
+          </div>
         </div>
 
-        <div>
-          <a href="#products" class="btn-lumiere-discover">DISCOVER NOW</a>
+        <!-- Center Ceramic Showcase Column -->
+        <div class="hero-center-column">
+          <img class="ceramic-showcase-img" src="https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=1200&q=85" alt="Handcrafted Ceramic Vase and Bowl">
+        </div>
+
+        <!-- Right Values Column -->
+        <div class="hero-right-column">
+          <!-- Item 1: Sustainable -->
+          <div class="klay-value-item">
+            <div class="klay-value-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2L9.5 8.5C6.5 9.5 4 12 4 15.5C4 19.5 7.5 22 12 22C16.5 22 20 19.5 20 15.5C20 12 17.5 9.5 14.5 8.5L12 2Z"></path><path d="M12 9V22"></path></svg>
+            </div>
+            <h4 class="klay-value-title">SUSTAINABLE</h4>
+            <p class="klay-value-desc">Made with natural materials &amp; mindful practices.</p>
+            <a href="#about" class="klay-value-link">LEARN MORE &rarr;</a>
+          </div>
+
+          <!-- Item 2: Handcrafted -->
+          <div class="klay-value-item">
+            <div class="klay-value-icon">
+              <svg viewBox="0 0 24 24"><path d="M7 21C5 21 3 19 3 16C3 13.5 5 11 7 9C8 8 9.5 7 11 6C11 7.5 10.5 9 10 10.5C9.5 12 9 13.5 9 15C9 16.5 10 18 11.5 18.5"></path><path d="M17 21C19 21 21 19 21 16C21 13.5 19 11 17 9C16 8 14.5 7 13 6C13 7.5 13.5 9 14 10.5C14.5 12 15 13.5 15 15C15 16.5 14 18 12.5 18.5"></path><circle cx="12" cy="19" r="1"></circle></svg>
+            </div>
+            <h4 class="klay-value-title">HANDCRAFTED</h4>
+            <p class="klay-value-desc">Each piece is uniquely crafted by skilled artisans.</p>
+            <a href="#about" class="klay-value-link">LEARN MORE &rarr;</a>
+          </div>
+
+          <!-- Item 3: Dark Film Card -->
+          <div class="hero-film-card">
+            <button class="film-play-circle" aria-label="Play Behind the Craft" onclick="alert('Playing: The Art of Slow Making (Klay Studio Film)');">
+              <svg viewBox="0 0 24 24"><polygon points="9.5 7.5 16.5 12 9.5 16.5 9.5 7.5" fill="currentColor"></polygon></svg>
+            </button>
+            <div>
+              <span class="film-kicker">OUR PROCESS</span>
+              <h4 class="film-title">The Art of<br>Slow Making</h4>
+              <a href="javascript:void(0)" class="film-action-link" onclick="alert('Playing: The Art of Slow Making (Klay Studio Film)');">WATCH VIDEO</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
